@@ -140,6 +140,19 @@ src/
 └── index.css              # Tailwind + global styles
 ```
 
+## Post-Setup Fixes (Senior Review)
+
+This template has been reviewed for production readiness. Key fixes applied:
+
+- ✅ Pool size limited to `max: 3` (prevents Supabase "Max clients" errors)
+- ✅ `pg` dependency explicitly added (required for production migrations)
+- ✅ Image quality set to 75 (optimizes served images)
+- ✅ Lexical editor toolbar configured (clients can use formatting buttons)
+- ✅ RLS setup script provided (`scripts/enable-rls.sql`)
+- ✅ Environment variable validation enforced
+
+See [SENIOR-REVIEW.md](./SENIOR-REVIEW.md) for detailed analysis.
+
 ## FAQ
 
 ### Q: Where's the coming soon page?

@@ -95,23 +95,14 @@ After the first `pnpm dev`, Payload creates all tables. Enable RLS for security:
 
 1. Go to Supabase dashboard → **SQL Editor**
 2. Click **New Query**
-3. Paste this:
-
-```sql
-DO $$
-DECLARE r record;
-BEGIN
-  FOR r IN SELECT tablename FROM pg_tables WHERE schemaname = 'public'
-  LOOP
-    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', r.tablename);
-  END LOOP;
-END $$;
-```
-
-4. Click **Run**
-5. Should see "Success. No rows returned."
+3. Open `scripts/enable-rls.sql` in this project and copy the SQL
+4. Paste into Supabase SQL Editor
+5. Click **Run**
+6. Should see "Success. No rows returned."
 
 **Why:** Supabase warns that tables without RLS are public via Data API. Payload ignores RLS (uses superuser connection), so this is purely to silence warnings. No policies needed.
+
+**Note:** Repeat this step whenever you add new Payload collections that create new tables.
 
 ## Step 7: Commit & Push
 

@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
         hostname: '**.supabase.co',
       },
     ],
+    minimumCacheTTL: 60,
+    quality: 75,
   },
 }
 
